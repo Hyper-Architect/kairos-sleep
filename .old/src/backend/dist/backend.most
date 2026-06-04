@@ -1,0 +1,125 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type FrequencyTag__788989584 = {#delta; #theta};
+type IntentLabel__448126976 = {#calm; #focus; #healing};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MoodRating__520911064 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NoteTag__765283284 =
+  {#caffeine; #diet; #energy; #environment; #exercise; #mood; #stress};
+type SensorReading__831060517 =
+  {
+    heartRate : Nat;
+    movementIndex : Float;
+    respiration : Nat;
+    timestamp : Timestamp__301639476
+  };
+type SessionId__1052913375 = Nat;
+type SleepSession__286389086 =
+  {
+    var distribution : ?StageDistribution__552731119;
+    var endTime : ?Timestamp__301639476;
+    id : SessionId__1052913375;
+    owner : Principal;
+    var stageChanges : [StageChange__15302312];
+    startTime : Timestamp__301639476
+  };
+type SleepStage__873105483 = {#awake; #deep; #light; #rem};
+type SoundscapeId__967708718 = Nat;
+type Soundscape__95852875 =
+  {
+    assetFileRef : Text;
+    description : Text;
+    frequencyTag : FrequencyTag__788989584;
+    id : SoundscapeId__967708718;
+    intent : IntentLabel__448126976;
+    name : Text
+  };
+type StageChange__15302312 =
+  {stage : SleepStage__873105483; timestamp : Timestamp__301639476};
+type StageDistribution__552731119 =
+  {awakePct : Nat; deepPct : Nat; lightPct : Nat; remPct : Nat};
+type Timestamp__301639476 = Int;
+type UserPreferences__200170847 =
+  {
+    var binauralIntensity : Nat;
+    var defaultSoundscapeId : ?SoundscapeId__967708718;
+    var volumeLevel : Nat
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+type WakeConfig__876722433 =
+  {
+    var alarmHour : Nat;
+    var alarmMinute : Nat;
+    var lastTriggered : ?Timestamp__301639476;
+    var wakeWindowMinutes : Nat
+  };
+type WakeNote__574722043 =
+  {
+    moodRating : MoodRating__520911064;
+    sessionId : SessionId__1052913375;
+    tags : [NoteTag__765283284];
+    text : ?Text;
+    timestamp : Timestamp__301639476
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable countStore :
+    {var root : Node__46230540<Principal, Nat>; var size : Nat__490723111};
+  stable nextSessionId : {var value : Nat};
+  stable nextSoundscapeId : {var value : Nat};
+  stable noteStore :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<WakeNote__574722043>>;
+      var size : Nat__490723111
+    };
+  stable readingStore :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<SensorReading__831060517>>;
+      var size : Nat__490723111
+    };
+  stable sessions :
+    {
+      var root :
+        Node__46230540<SessionId__1052913375, SleepSession__286389086>;
+      var size : Nat__490723111
+    };
+  stable soundscapes :
+    {
+      var root : Node__46230540<SoundscapeId__967708718, Soundscape__95852875>;
+      var size : Nat__490723111
+    };
+  stable userPrefs :
+    {
+      var root : Node__46230540<Principal, UserPreferences__200170847>;
+      var size : Nat__490723111
+    };
+  stable wakeConfigs :
+    {
+      var root : Node__46230540<Principal, WakeConfig__876722433>;
+      var size : Nat__490723111
+    }
+};

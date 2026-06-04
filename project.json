@@ -1,0 +1,29 @@
+{
+  "overview": "KAIROS Sleep v2.1 is a precision sleep optimization platform for high-performing professionals. It features real-time biometric telemetry simulation, multi-night data analytics with mood-sleep correlation, a zero-friction post-wake notes module, and cloud data export for external AI pipelines — all wrapped in a stunning Dark Mode Glassmorphism interface with 60fps spring-physics animations.",
+  "features": [
+    "Dark Mode Glassmorphism UI with spring-physics animations at 60fps",
+    "The Sanctuary orb home screen with progressive disclosure swipe-up Terminal dashboard",
+    "Animated Hypnogram with 1.5 Hz deep sleep breathing visualization",
+    "Cognitive Readiness Score with Peak Focus Window prediction",
+    "Statistics Dashboard: 7-night history, mood-vs-sleep scatter plots, behavioral insight cards",
+    "Post-wake Notes module: visual mood picker, tag selector, short text field",
+    "Cloud Sync with visible Sync Status indicator and manual trigger",
+    "Export Data function: JSON and CSV download for Python/TensorFlow pipelines",
+    "Mock Hardware Sensor Panel: live-polling heart rate, respiration, movement index",
+    "Abstract mmWave radar API service layer ready for physical hardware swap",
+    "Ghost Breath eco-mode after 60 seconds inactivity",
+    "Binaural audio engine with Bluetooth disconnect failsafe"
+  ],
+  "category": "productivity",
+  "tags": [
+    "sleep",
+    "biometrics",
+    "analytics",
+    "health",
+    "dashboard",
+    "telemetry",
+    "glassmorphism",
+    "edge-ai"
+  ],
+  "last_updated": "2026-05-05T20:07:08.281Z"
+}

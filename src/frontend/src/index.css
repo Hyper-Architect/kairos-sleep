@@ -1,0 +1,364 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 1rem;
+
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.45 0.12 260;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.58 0.15 250;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.25 0 0;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.72 0.18 70;
+    --accent-foreground: 0.08 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.2 0.02 260;
+    --input: 0.18 0 0;
+    --ring: 0.72 0.18 70;
+
+    --chart-1: 0.72 0.18 70;
+    --chart-2: 0.58 0.15 250;
+    --chart-3: 0.45 0.12 260;
+    --chart-4: 0.65 0.22 40;
+    --chart-5: 0.55 0.19 22;
+
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.45 0.12 260;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.72 0.18 70;
+    --sidebar-accent-foreground: 0.08 0 0;
+    --sidebar-border: 0.2 0.02 260;
+    --sidebar-ring: 0.72 0.18 70;
+
+    /* Circadian extended palette */
+    --indigo-sleep: 0.35 0.14 260;
+    --amber-wake: 0.72 0.18 70;
+    --violet-light: 0.45 0.18 280;
+    --midnight-deep: 0.2 0.1 245;
+    --purple-rem: 0.38 0.2 295;
+
+    --glass-border: 0.25 0.04 260;
+    --glass-overlay: 0.15 0 0;
+    --glow-indigo: 0.5 0.15 260;
+    --glow-amber: 0.75 0.15 70;
+  }
+
+  .dark {
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.45 0.12 260;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.58 0.15 250;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.25 0 0;
+    --muted-foreground: 0.65 0 0;
+    --accent: 0.72 0.18 70;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.2 0.02 260;
+    --input: 0.18 0 0;
+    --ring: 0.72 0.18 70;
+    --chart-1: 0.72 0.18 70;
+    --chart-2: 0.58 0.15 250;
+    --chart-3: 0.45 0.12 260;
+    --chart-4: 0.65 0.22 40;
+    --chart-5: 0.55 0.19 22;
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.45 0.12 260;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.72 0.18 70;
+    --sidebar-accent-foreground: 0.08 0 0;
+    --sidebar-border: 0.2 0.02 260;
+    --sidebar-ring: 0.72 0.18 70;
+    --indigo-sleep: 0.35 0.14 260;
+    --amber-wake: 0.72 0.18 70;
+    --violet-light: 0.45 0.18 280;
+    --midnight-deep: 0.2 0.1 245;
+    --purple-rem: 0.38 0.2 295;
+    --glass-border: 0.25 0.04 260;
+    --glass-overlay: 0.15 0 0;
+    --glow-indigo: 0.5 0.15 260;
+    --glow-amber: 0.75 0.15 70;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Glassmorphic utilities */
+  .glass-card {
+    background: oklch(var(--card) / 0.55);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid oklch(var(--glass-border) / 0.3);
+    border-radius: var(--radius);
+  }
+
+  .glass-panel {
+    background: oklch(var(--glass-overlay) / 0.4);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid oklch(var(--glass-border) / 0.2);
+    border-radius: calc(var(--radius) + 4px);
+  }
+
+  .glass-surface {
+    background: oklch(var(--card) / 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(var(--glass-border) / 0.15);
+    border-radius: var(--radius);
+  }
+
+  /* Glow effects */
+  .glow-indigo {
+    box-shadow: 0 0 24px oklch(var(--glow-indigo) / 0.2), 0 0 64px
+      oklch(var(--glow-indigo) / 0.08);
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 24px oklch(var(--glow-amber) / 0.3), 0 0 64px
+      oklch(var(--glow-amber) / 0.12);
+  }
+
+  .glow-amber-strong {
+    box-shadow: 0 0 32px oklch(var(--glow-amber) / 0.5), 0 0 80px
+      oklch(var(--glow-amber) / 0.2);
+  }
+
+  /* Circadian gradient */
+  .gradient-circadian {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)) 0%,
+      oklch(var(--violet-light)) 50%,
+      oklch(var(--accent)) 100%
+    );
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.8 0.1 260) 0%,
+      oklch(0.9 0.05 250) 50%,
+      oklch(var(--accent)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* pt-safe-top / pb-safe-bottom helpers */
+  .pt-safe-top {
+    padding-top: max(env(safe-area-inset-top), 0px);
+  }
+
+  .pb-safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+
+  /* Circadian stage ring */
+  .stage-ring-awake {
+    box-shadow: 0 0 0 1px oklch(var(--indigo-sleep) / 0.6);
+  }
+  .stage-ring-light {
+    box-shadow: 0 0 0 1px oklch(var(--violet-light) / 0.6);
+  }
+  .stage-ring-deep {
+    box-shadow: 0 0 0 1px oklch(var(--midnight-deep) / 0.6);
+  }
+  .stage-ring-rem {
+    box-shadow: 0 0 0 1px oklch(var(--purple-rem) / 0.6);
+  }
+  .stage-ring-waking {
+    box-shadow: 0 0 0 1px oklch(var(--amber-wake) / 0.6);
+  }
+
+  /* Progressive Disclosure: Sanctuary orb container */
+  .sanctuary-orb-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: oklch(var(--background));
+    overflow: hidden;
+  }
+
+  /* Fluid glassmorphic orb */
+  .fluid-orb {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: oklch(var(--card) / 0.4);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 2px solid oklch(var(--glass-border) / 0.4);
+    box-shadow: 0 0 40px oklch(var(--glow-indigo) / 0.3), inset 0 0 30px
+      oklch(var(--glow-indigo) / 0.15);
+    position: relative;
+    cursor: pointer;
+  }
+
+  /* Ghost Breath: 1.5 Hz inactivity pulse (60s timeout) */
+  .ghost-breath {
+    animation: breath-1-5hz 0.667s ease-in-out infinite;
+  }
+
+  /* Terminal: Bento dashboard grid */
+  .terminal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    padding: 16px 0 24px;
+  }
+
+  .terminal-grid > .col-span-full {
+    grid-column: 1 / -1;
+  }
+
+  /* Hypnogram card styling */
+  .hypnogram-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hypnogram-curve {
+    stroke: oklch(var(--glow-indigo) / 0.8);
+    stroke-width: 3;
+    fill: none;
+    filter: drop-shadow(0 0 16px oklch(var(--glow-indigo) / 0.4));
+  }
+
+  .hypnogram-throb-deep {
+    animation: hypnogram-throb 0.667s ease-in-out infinite;
+  }
+
+  /* Sleep stage color bands for hypnogram */
+  .stage-band-awake {
+    background: oklch(var(--amber-wake) / 0.15);
+    border-left: 3px solid oklch(var(--amber-wake) / 0.6);
+  }
+  .stage-band-light {
+    background: oklch(var(--violet-light) / 0.15);
+    border-left: 3px solid oklch(var(--violet-light) / 0.6);
+  }
+  .stage-band-deep {
+    background: oklch(var(--midnight-deep) / 0.15);
+    border-left: 3px solid oklch(var(--midnight-deep) / 0.6);
+  }
+  .stage-band-rem {
+    background: oklch(var(--purple-rem) / 0.15);
+    border-left: 3px solid oklch(var(--purple-rem) / 0.6);
+  }
+
+  /* Cognitive Readiness Score card */
+  .readiness-score {
+    font-family: var(--font-mono);
+    font-size: 4rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: oklch(var(--accent));
+    line-height: 1;
+  }
+
+  .readiness-narrative {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: oklch(var(--muted-foreground));
+    margin-top: 8px;
+  }
+
+  /* Arc progress ring for readiness */
+  .readiness-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(
+      oklch(var(--accent) / 0.8) 0deg,
+      oklch(var(--accent) / 0.8) calc(var(--score) * 3.6deg),
+      oklch(var(--glass-border) / 0.2) calc(var(--score) * 3.6deg),
+      oklch(var(--glass-border) / 0.2) 360deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 24px oklch(var(--glow-amber) / 0.15);
+  }
+
+  .readiness-ring-inner {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: oklch(var(--card) / 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: oklch(var(--accent));
+  }
+}
+
+/* Google Fonts fallback — loaded via <link> in index.html */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}

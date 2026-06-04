@@ -1,0 +1,203 @@
+type WakeNote = 
+ record {
+   moodRating: MoodRating;
+   sessionId: SessionId;
+   tags: vec NoteTag;
+   "text": opt text;
+   timestamp: Timestamp;
+ };
+type WakeConfigPublic = 
+ record {
+   alarmHour: nat;
+   alarmMinute: nat;
+   lastTriggered: opt Timestamp;
+   wakeWindowMinutes: nat;
+ };
+type WakeConfigInput = 
+ record {
+   alarmHour: nat;
+   alarmMinute: nat;
+   wakeWindowMinutes: nat;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserPreferencesPublic = 
+ record {
+   binauralIntensity: nat;
+   defaultSoundscapeId: opt SoundscapeId;
+   volumeLevel: nat;
+ };
+type UserPreferencesInput = 
+ record {
+   binauralIntensity: nat;
+   defaultSoundscapeId: opt SoundscapeId;
+   volumeLevel: nat;
+ };
+type Timestamp = int;
+type SyncStatus = 
+ variant {
+   error;
+   synced;
+   syncing;
+ };
+type SyncInfo = 
+ record {
+   lastSyncAt: opt Timestamp;
+   status: SyncStatus;
+   totalRecords: nat;
+ };
+type StartSessionInput = record {initialStage: SleepStage;};
+type StageDistribution = 
+ record {
+   awakePct: nat;
+   deepPct: nat;
+   lightPct: nat;
+   remPct: nat;
+ };
+type StageChange = 
+ record {
+   stage: SleepStage;
+   timestamp: Timestamp;
+ };
+type SoundscapeInput = 
+ record {
+   assetFileRef: text;
+   description: text;
+   frequencyTag: FrequencyTag;
+   intent: IntentLabel;
+   name: text;
+ };
+type SoundscapeId = nat;
+type Soundscape = 
+ record {
+   assetFileRef: text;
+   description: text;
+   frequencyTag: FrequencyTag;
+   id: SoundscapeId;
+   intent: IntentLabel;
+   name: text;
+ };
+type SleepStatistics = 
+ record {
+   averageDeepPercent: float64;
+   averageMoodRating: float64;
+   averageRemPercent: float64;
+   averageTotalHours: float64;
+   behavioralInsights: vec text;
+   moodVsQualityPoints: vec MoodQualityPoint;
+ };
+type SleepStage = 
+ variant {
+   awake;
+   deep;
+   light;
+   rem;
+ };
+type SleepSessionPublic = 
+ record {
+   distribution: opt StageDistribution;
+   endTime: opt Timestamp;
+   id: SessionId;
+   owner: principal;
+   stageChanges: vec StageChange;
+   startTime: Timestamp;
+ };
+type SleepExportRecord = 
+ record {
+   awakePct: nat;
+   deepPct: nat;
+   endTime: opt Timestamp;
+   lightPct: nat;
+   moodRating: opt MoodRating;
+   noteText: opt text;
+   remPct: nat;
+   sessionId: SessionId;
+   startTime: Timestamp;
+   tags: vec NoteTag;
+   totalHours: float64;
+ };
+type SessionId = nat;
+type SensorReading = 
+ record {
+   heartRate: nat;
+   movementIndex: float64;
+   respiration: nat;
+   timestamp: Timestamp;
+ };
+type NoteTag = 
+ variant {
+   caffeine;
+   diet;
+   energy;
+   environment;
+   exercise;
+   mood;
+   stress;
+ };
+type MoodRating = nat;
+type MoodQualityPoint = 
+ record {
+   mood: nat;
+   quality: float64;
+ };
+type IntentLabel = 
+ variant {
+   calm;
+   focus;
+   healing;
+ };
+type FrequencyTag = 
+ variant {
+   delta;
+   theta;
+ };
+type EndSessionInput = 
+ record {
+   finalDistribution: StageDistribution;
+   sessionId: SessionId;
+ };
+type CognitiveReadiness = 
+ record {
+   peakFocusEndHour: nat;
+   peakFocusStartHour: nat;
+   readinessLabel: text;
+   score: nat;
+ };
+type AddStageChangeInput = 
+ record {
+   sessionId: SessionId;
+   stage: SleepStage;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addStageChange: (input: AddStageChangeInput) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  computeCognitiveReadiness: (sessionId: SessionId) ->
+   (opt CognitiveReadiness) query;
+  createSoundscape: (input: SoundscapeInput) -> (SoundscapeId);
+  deleteSoundscape: (id: SoundscapeId) -> ();
+  endSleepSession: (input: EndSessionInput) -> ();
+  exportSleepData: () -> (vec SleepExportRecord) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getLastSyncInfo: () -> (SyncInfo) query;
+  getSleepStatistics: (daysBack: nat) -> (SleepStatistics) query;
+  getSoundscape: (id: SoundscapeId) -> (opt Soundscape) query;
+  getUserPreferences: () -> (UserPreferencesPublic) query;
+  getWakeConfig: () -> (WakeConfigPublic) query;
+  isCallerAdmin: () -> (bool) query;
+  listMySessions: () -> (vec SleepSessionPublic) query;
+  listSoundscapes: () -> (vec Soundscape) query;
+  listWakeNotes: () -> (vec WakeNote) query;
+  recordSensorReading: (reading: SensorReading) -> ();
+  recordWakeTrigger: () -> ();
+  saveWakeNote: (sessionId: SessionId, moodRating: MoodRating, tags:
+   vec NoteTag, "text": opt text) -> ();
+  setUserPreferences: (input: UserPreferencesInput) -> ();
+  setWakeConfig: (input: WakeConfigInput) -> ();
+  startSleepSession: (input: StartSessionInput) -> (SessionId);
+  updateSoundscape: (id: SoundscapeId, input: SoundscapeInput) -> ();
+}
